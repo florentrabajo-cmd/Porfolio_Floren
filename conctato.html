@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Fresco Studios</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/conctato.css">
+</head>
+
+<body>
+
+    <div class="index">
+
+        <!-- <<<< CABECERA / NAVEGACIÓN >>>> -->
+        <header class="header">
+            <a href="index.html" class="logo">FRESCO STUDIOS</a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="mistrabajo.html">TRABAJO</a></li>
+                    <li><a href="sobremi.html">SOBRE_MI</a></li>
+                    <li class="mobile-only"><a href="conctato.html" class="btn-contacto">CONTACTO</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="conctato.html" class="btn-contacto">CONTACTO</a>
+            </div>
+        </header>
+        <!-- <<<< FIN CABECERA >>>> -->
+
+        <!-- <<<< HERO CONTACTO >>>> -->
+        <section class="contact-hero">
+            <div class="contact-hero-container">
+
+                <!-- Lado Izquierdo: Títulos e Info -->
+                <div class="contact-left">
+                    <div class="say-hello-tag">HOLA_QUE_TAL?</div>
+                    <h1 class="contact-title">VAMOS A <br><span class="cursive-green">Crear</span></h1>
+
+                    <div class="info-boxes">
+                        <!-- Box Status (Green) -->
+                        <div class="info-box status-box">
+                            <div class="status-top">
+                                <span class="dot-blink"></span>
+                                <strong>Disponible para proyectos</strong>
+                            </div>
+                            <p class="status-text">Tiempo de respuesta promedio: 24h</p>
+                        </div>
+
+                        <!-- Box Email -->
+                        <div class="info-box-white">
+                            <div class="box-text">
+                                <span class="box-label">EMAIL</span>
+                                <span class="box-content">hola@visualstudio.design</span>
+                            </div>
+                        </div>
+
+                        <!-- Box Phone -->
+                        <div class="info-box-white">
+                            <div class="box-text">
+                                <span class="box-label">LLÁMAME</span>
+                                <span class="box-content">+34 600 000 000</span>
+                            </div>
+                        </div>
+
+                        <!-- Box Localization -->
+                        <div class="info-box-white">
+                            <div class="box-text">
+                                <span class="box-label">LOCALIZACIÓN</span>
+                                <span class="box-content">Córdoba, España</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lado Derecho: Ventana de Formulario -->
+                <div class="contact-right">
+                    <div class="form-window">
+                        <div class="window-header">
+                            <div class="window-dots">
+                                <img src="svg/botones de 3 colores.svg" alt="Window Controls" class="window-buttons">
+                            </div>
+                            <span class="window-filename">contact/form.exe</span>
+                        </div>
+
+                        <form id="contact-form" class="interaction-form" novalidate>
+
+                            <!-- Nombre + Email -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="input-nombre">NOMBRE *</label>
+                                    <input id="input-nombre" type="text" name="nombre" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-email">EMAIL *</label>
+                                    <input id="input-email" type="email" name="email" placeholder="tu@email.com"
+                                        required>
+                                </div>
+                            </div>
+
+                            <!-- Selector de Servicio -->
+                            <div class="form-group">
+                                <label>SERVICIO *</label>
+                                <div class="tag-selector" id="tag-selector" role="group"
+                                    aria-label="Selecciona un servicio">
+                                    <button type="button" class="form-tag" data-value="Branding">Branding</button>
+                                    <button type="button" class="form-tag" data-value="Web Design">Web Design</button>
+                                    <button type="button" class="form-tag" data-value="Packaging">Packaging</button>
+                                    <button type="button" class="form-tag" data-value="Editorial">Editorial</button>
+                                    <button type="button" class="form-tag" data-value="Ilustración">Ilustración</button>
+                                    <button type="button" class="form-tag" data-value="Social Media">Social
+                                        Media</button>
+                                </div>
+                                <!-- Campo oculto que recoge los servicios seleccionados -->
+                                <input type="hidden" id="input-servicio" name="servicio">
+                            </div>
+
+                            <!-- Selector de Presupuesto -->
+                            <div class="form-group">
+                                <label>PRESUPUESTO ESTIMADO</label>
+                                <div class="budget-selector" id="budget-selector" role="group"
+                                    aria-label="Selecciona tu presupuesto">
+                                    <button type="button" class="budget-btn" data-value="&lt; 1.000€">&lt;
+                                        1.000€</button>
+                                    <button type="button" class="budget-btn"
+                                        data-value="1.000-3.000€">1.000-3.000€</button>
+                                    <button type="button" class="budget-btn"
+                                        data-value="3.000-5.000€">3.000-5.000€</button>
+                                    <button type="button" class="budget-btn" data-value="&gt; 5.000€">&gt;
+                                        5.000€</button>
+                                </div>
+                                <!-- Campo oculto que recoge el presupuesto seleccionado -->
+                                <input type="hidden" id="input-presupuesto" name="presupuesto">
+                            </div>
+
+                            <!-- Mensaje -->
+                            <div class="form-group">
+                                <label for="input-mensaje">MENSAJE *</label>
+                                <textarea id="input-mensaje" name="mensaje"
+                                    placeholder="Cuéntame sobre tu proyecto, tus objetivos y tu visión..."
+                                    required></textarea>
+                            </div>
+
+                            <button type="submit" id="btn-enviar" class="btn-send-pink">
+                                ENVIAR MENSAJE &rarr;
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- <<<< FIN HERO CONTACTO >>>> -->
+
+        <!-- <<<< Footer >>>> -->
+        <footer class="footer">
+            <div class="footer-ticker-bottom">
+                <div class="ticker-wrap marquee-left">
+                    <span>FRESCO VISUAL ESTUDIO ★ DISEÑO GRÁFICO ★ BRANDING ★ EDITORIAL ★ WEB ★ FRESCO VISUAL ESTUDIO ★
+                        DISEÑO GRÁFICO ★ BRANDING ★ EDITORIAL ★ WEB ★&nbsp;</span>
+                    <span>FRESCO VISUAL ESTUDIO ★ DISEÑO GRÁFICO ★ BRANDING ★ EDITORIAL ★ WEB ★ FRESCO VISUAL ESTUDIO ★
+                        DISEÑO GRÁFICO ★ BRANDING ★ EDITORIAL ★ WEB ★&nbsp;</span>
+                </div>
+            </div>
+
+            <div class="footer-hero">
+                <p class="ready-text">&lt; READY TO CREATE? /&gt;</p>
+                <h1 class="hablemos-title">HABLEMOS <span class="arrow-pink">↑</span></h1>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-brand">FRESCO STUDIOS</h3>
+                    <p class="footer-desc">
+                        Diseño gráfico con creatividad. <br>
+                        Córdoba, España. <br>
+                        EST. 2026
+                    </p>
+
+                    <div class="social-pills-footer">
+                        <a href="#" class="pill">IG</a>
+                        <a href="#" class="pill">BE</a>
+                        <a href="#" class="pill">LI</a>
+                        <a href="#" class="pill">DR</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="col-tag">NAVIGATION</h4>
+
+                    <ul class="footer-links">
+                        <li><a href="index.html">INICIO</a></li>
+                        <li><a href="sobremi.html">SOBRE MI</a></li>
+                        <li><a href="mistrabajo.html">TRABAJO</a></li>
+                        <li><a href="conctato.html">CONTACTO</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="col-tag">STATUS</h4>
+
+                    <div class="status-pill">
+                        <span class="online-dot"></span>
+                        Disponible para proyectos
+                    </div>
+
+                    <p class="footer-mail">hola@visualstudio.design</p>
+                    <p class="footer-tel">+34 600 000 000</p>
+
+                    <div class="visitors-container">
+                        <span class="visitors-tag">VISITORS</span>
+
+                        <div class="counter-box">
+                            <span>8</span>
+                            <span>8</span>
+                            <span>1</span>
+                            <span>8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-legal">
+                <div class="legal-left">© 2026 FRESCO VISUAL ESTUDIO. ALL RIGHTS RESERVED.</div>
+                <div class="legal-right">DESIGNED WITH <span class="pink-heart">❤</span> IN Córdoba</div>
+            </div>
+
+            <div class="footer-watermark">FRESCO</div>
+        </footer>
+        <!-- <<<< FIN FOOTER >>>> -->
+
+
+</html>

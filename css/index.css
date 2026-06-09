@@ -1,0 +1,1711 @@
+@font-face {
+    font-family: 'Arizonia';
+    src: url('../tipo/Arizonia-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../tipo/Inter-Regular.otf') format('opentype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../tipo/Inter-Bold.otf') format('opentype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../tipo/Inter-Black.otf') format('opentype');
+    font-weight: 900;
+}
+
+@font-face {
+    font-family: 'Dancing Script';
+    src: url('../tipo/dancing-script.regular.ttf') format('truetype');
+    font-weight: 700;
+}
+
+/* ============================================================
+   ESTILOS GENERALES Y VARIABLES
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Opera GX, Safari  quitar barra lateral*/
+    scrollbar-width: none;
+    /* Solo Firefox entiende esto */
+}
+
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+/*Caja en general*/
+.index {
+    max-width: 100%;
+    margin: 0 auto;
+    height: auto;
+    border: 5px solid black;
+    overflow-x: hidden;
+    position: relative;
+}
+
+
+
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+    position: sticky;
+    top: 20px;
+    width: 95%;
+    max-width: 1200px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    margin: 20px auto;
+    padding: 10px 40px;
+    border-radius: 100px;
+    border: 4px solid black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 10px 10px 0px black;
+    z-index: 9999;
+}
+
+.logo {
+    color: #3eb426;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: -1.5px;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+/* --- NAVIGATION DESKTOP --- */
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu ul li a {
+    font-weight: 800;
+    font-size: 13px;
+    color: black;
+    letter-spacing: 1px;
+    font-family: monospace;
+    transition: 0.3s;
+}
+
+.nav-menu ul li a:hover {
+    color: #3eb426;
+}
+
+/* --- conctacto --- */
+.btn-contacto {
+    background: #3eb426;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 14px;
+    text-decoration: none;
+    border: 3px solid black;
+    box-shadow: 5px 5px 0px black;
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-contacto:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px black;
+}
+
+/* --- MOBILE HAMBURGER --- */
+.menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+    padding: 10px;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 4px;
+    background: black;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+
+.mobile-only {
+    display: none;
+}
+
+
+
+/* ============================================================
+HERO
+   ============================================================ */
+.hero {
+    width: 100%;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 5% 50px 5%;
+    background: white;
+}
+
+/* Contenedor interno que organiza el texto y la mancha */
+.hero-container {
+    width: 100%;
+    max-width: 1400px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+}
+
+/* Bloque de texto e informacion (a la izquierda) */
+.hero-text {
+    z-index: 2;
+}
+
+/* --- TITULO (LOGO FRESCO VISUAL ESTUDIO) --- */
+.hero-title-container {
+    width: 100%;
+}
+
+.hero-title-img {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- PARRAFO DE DESCRIPCION (EL QUE TIENE EL CORCHETE ROSA) --- */
+.hero-desc {
+    margin: 40px 0;
+    position: relative;
+    padding-left: 30px;
+    max-width: 550px;
+}
+
+/* El corchete rosa del lateral de la descripcion */
+.hero-desc::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #ff4d6d;
+    border-radius: 10px;
+}
+
+.hero-desc p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+}
+
+/* --- CONTENEDOR DE LOS BOTONES --- */
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* --- BOTON ROSA (EXPLORAR PROYECTOS) --- */
+.btn-pink {
+    background: #ff4d6d;
+    color: white;
+    padding: 18px 35px;
+    border-radius: 50px;
+    font-weight: 900;
+    text-decoration: none;
+    border: 3px solid black;
+    box-shadow: 6px 6px 0px black;
+    font-family: monospace;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+/* --- BOTON BLANCO (SOBRE MI) --- */
+.btn-outline {
+    background: white;
+    color: black;
+    padding: 18px 35px;
+    border-radius: 50px;
+    font-weight: 900;
+    text-decoration: none;
+    border: 3px solid black;
+    box-shadow: 6px 6px 0px #ff4d6d;
+    font-family: monospace;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+
+
+/* --- LA MANCHA ROSA (FONDO DERECHA) --- */
+.hero-image {
+    position: absolute;
+    top: -240px;
+    right: -180px;
+    width: 60%;
+    height: auto;
+    max-width: 1000px;
+    z-index: 1;
+    pointer-events: none;
+    display: block;
+}
+
+/* La imagen real de la mancha rosa */
+.hero-blob {
+    width: 100%;
+    height: auto;
+}
+
+
+/* ============================================================
+   CINTAS DESLIZANTES
+   ============================================================ */
+.cintas {
+    width: 100%;
+    overflow: hidden;
+    background: white;
+    border-top: 4px solid black;
+    border-bottom: 4px solid black;
+}
+
+.cinta {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 4px solid black;
+    padding: 15px 0;
+}
+
+.cinta:last-child {
+    border-bottom: none;
+}
+
+.cinta-contenido {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.cinta-contenido span {
+    flex: 0 0 auto;
+    padding-right: 20px;
+    color: white;
+    font-size: 40px;
+    font-weight: 900;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.cinta-verde {
+    background: #3eb426;
+}
+
+.cinta-rosa {
+    background: #ff4d6d;
+}
+
+.marquee-left {
+    animation: marquee-left 40s linear infinite;
+}
+
+.marquee-right {
+    animation: marquee-right 40s linear infinite;
+}
+
+@keyframes marquee-left {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marquee-right {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+
+
+
+/*mis trabajos*/
+
+.mistrabajo {
+    background: #fdfdfd;
+    padding: 100px 5%;
+    text-align: left;
+
+    /* Alineado a la izquierda */
+}
+
+.system-loader {
+    color: #3eb426;
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 0px;
+
+    /* Pegado al titulo */
+    text-transform: uppercase;
+    display: block;
+}
+
+.mistrabajo h2 {
+    font-size: clamp(50px, 8vw, 120px);
+    font-weight: 900;
+    margin-top: 0;
+    /* Eliminado el margen superior para pegarlo al texto verde */
+    margin-bottom: 40px;
+    /* Menos separacion con la cuadricula */
+    text-transform: uppercase;
+    color: black;
+}
+
+.mistrabajo h2 span {
+    color: transparent;
+    -webkit-text-stroke: 2px #ff4d6d;
+}
+
+.trabajos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* Forzado a 2 columnas */
+    gap: 30px;
+    /* Menos espacio entre los cuadros */
+    max-width: 1400px;
+    margin: 0 auto 50px auto;
+}
+
+
+
+/* Estilo de la "ventana" del navegador (ahora sin bordes redondeados) */
+.caja-trabajo {
+    background: white;
+    border: 4px solid black;
+    border-radius: 0;
+    /* Sin bordes redondeados */
+    overflow: hidden;
+    box-shadow: 12px 12px 0px black;
+    display: flex;
+    flex-direction: column;
+}
+
+.caja-trabajo:hover {
+    box-shadow: 17px 17px 0px black;
+}
+
+/* Barra superior de la ventana */
+.window-header {
+    background: #f0f0f0;
+    padding: 6px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid black;
+}
+
+.file-name {
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: bold;
+    color: #666;
+}
+
+.window-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 50px;
+    height: auto;
+}
+
+.window-buttons {
+    height: 8px;
+    width: auto;
+    display: block;
+}
+
+
+
+
+/* Contenedor de la imagen y el boton */
+.window-content {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+    /* Evita espacios extra debajo de la imagen */
+}
+
+.window-content img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Etiqueta identificativa estilo badge (ahora abajo y centrado) */
+.badge-tag {
+    position: absolute;
+    bottom: 30px;
+    left: 25%;
+    transform: translateX(-50%);
+    background: black;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 900;
+    font-family: monospace;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0px #ff4d6d;
+    z-index: 5;
+    cursor: default;
+}
+
+.badge-tag:hover {
+    transform: translateX(-50%);
+}
+
+/* Ajuste responsive para movil */
+
+
+
+
+
+/* Bloque final "Ver todo" alineado al centro */
+.ver-todo {
+    width: 100%;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.ver-todo a {
+    font-size: 18px;
+    font-weight: 900;
+    color: black;
+    text-decoration: none;
+    font-family: monospace;
+}
+
+.ver-todo a:hover {
+    color: #ff4d6d;
+}
+
+/* --- SECCION: SERVICIOS --- */
+.servicios {
+    background: black;
+    color: white;
+    padding: 120px 5%;
+    text-align: center;
+    border-top: 4px solid #ff4d6d;
+}
+
+/* Encabezado de servicios */
+.servicios-header {
+    max-width: 800px;
+    margin: 0 auto 80px auto;
+}
+
+.servicios-header h2 {
+    font-size: clamp(45px, 6vw, 90px);
+    font-weight: 900;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+/* Estilo para el texto "Por Ti." en cursiva */
+.servicios-header h2 span {
+    display: block;
+    font-family: 'Dancing Script', cursive;
+    text-transform: none;
+    color: #ff4d6d;
+    font-size: clamp(55px, 8vw, 110px);
+    margin-top: -10px;
+    -webkit-text-stroke: 0;
+    /* Aseguramos que no tenga contorno */
+}
+
+.servicios-header p {
+    font-size: 18px;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Cuadricula de tarjetas */
+.servicios-grid {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 0 auto;
+}
+
+/* Tarjeta de servicio individual */
+.servicio-card {
+    background: white;
+    padding: 50px 30px;
+    border-radius: 35px;
+    color: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-top: 10px solid transparent;
+}
+
+
+.border-pink {
+    border-top-color: #ff4d6d;
+}
+
+.border-green {
+    border-top-color: #3eb426;
+}
+
+/* Contenedor del icono (transparente porque el SVG ya trae su propia caja) */
+.icon-container {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    background: transparent !important;
+}
+
+
+
+
+.servicio-card h3 {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.servicio-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+    margin: 0;
+}
+
+/* Ajustes responsive */
+
+
+
+
+/* ============================================================
+   SECCIÓN CONTACTO
+   ============================================================ */
+.contacto {
+    width: 100%;
+    min-height: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 5%;
+    background: white;
+}
+
+.contenedor-verde {
+    background-color: #3eb426;
+    width: 100%;
+    max-width: 1300px;
+    border: 4px solid black;
+    border-radius: 60px;
+    box-shadow: 15px 15px 0px black;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    padding: 80px 6%;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Lado Izquierdo: Info */
+.contacto-info {
+    color: white;
+}
+
+.contacto-titulo {
+    font-size: clamp(35px, 5vw, 65px);
+    font-family: 'Arial Narrow', sans-serif;
+    line-height: 1.1;
+    font-weight: 900;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+.subrayado-negro {
+    position: relative;
+    display: inline-block;
+}
+
+.subrayado-negro::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 100%;
+    height: 6px;
+    background: #ff4d6d;
+    border-radius: 10px;
+    z-index: 1;
+    bottom: -2px;
+}
+
+.script-rosa {
+    font-family: 'Dancing Script', cursive;
+    color: #ff4d6d;
+    text-transform: none;
+    font-size: 80px;
+    margin-top: -10px;
+    display: block;
+    font-weight: 900
+}
+
+.pills-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.info-pill {
+    background: rgba(0, 0, 0, 0.15);
+    padding: 18px 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: monospace;
+    font-size: 15px;
+    width: fit-content;
+    min-width: 320px;
+}
+
+.pill-label {
+    opacity: 0.6;
+    font-weight: bold;
+    width: 30px;
+}
+
+.social-circles {
+    display: flex;
+    gap: 15px;
+}
+
+.social-circle {
+    width: 55px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.social-circle:hover {
+    background: white;
+    color: #3eb426;
+}
+
+/* Lado Derecho: Formulario */
+.form-card {
+    background: white;
+    border: 4px solid black;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 10px 10px 0px black;
+}
+
+.form-header {
+    background: #f8f9fa;
+    padding: 15px 25px;
+    border-bottom: 4px solid black;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dot.red {
+    background: #ff5f56;
+}
+
+.dot.yellow {
+    background: #ffbd2e;
+}
+
+.dot.green {
+    background: #27c93f;
+}
+
+.header-title {
+    font-family: monospace;
+    font-size: 12px;
+    color: #888;
+}
+
+.form-body {
+    padding: 40px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 900;
+    color: #888;
+    margin-bottom: 8px;
+    font-family: 'Arial Narrow', sans-serif;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    background: #f8f9fa;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 15px;
+    font-family: sans-serif;
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: none;
+}
+
+.btn-enviar-final {
+    width: 100%;
+    background: #ff4d6d;
+    color: white;
+    border: 4px solid black;
+    padding: 20px;
+    border-radius: 18px;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 5px 5px 0px black;
+    transition: 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-enviar-final:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0px black;
+}
+
+
+
+
+/* ============================================================
+   SECCIÓN FOOTER (PIE DE PÁGINA)
+   ============================================================ */
+.footer {
+    background-color: black;
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ticker inferior del footer */
+.footer-ticker-bottom {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    background: black;
+    border-top: 2px solid #3eb426;
+    border-bottom: 2px solid #3eb426;
+    padding: 15px 0;
+}
+
+.footer-ticker-bottom .ticker-wrap {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.footer-ticker-bottom span {
+    flex: 0 0 auto;
+    margin-right: 50px;
+    color: #3eb426;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: monospace;
+    letter-spacing: 1px;
+}
+
+/* Hero del Footer (HABLEMOS) */
+.footer-hero {
+    text-align: center;
+    padding: 100px 5% 80px 5%;
+}
+
+.ready-text {
+    font-family: monospace;
+    color: #3eb426;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.hablemos-title {
+    font-size: clamp(60px, 12vw, 150px);
+    font-family: 'Arial Narrow', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 0.9;
+}
+
+.arrow-pink {
+    color: #ff4d6d;
+    font-size: 0.6em;
+    vertical-align: middle;
+}
+
+/* Grid de Información */
+.footer-grid {
+    max-width: 1300px;
+    width: 90%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 80px;
+    padding-bottom: 80px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand {
+    color: #3eb426;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 25px;
+    font-family: 'Arial Narrow', sans-serif;
+}
+
+.footer-desc {
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.social-pills-footer {
+    display: flex;
+    gap: 12px;
+}
+
+.social-pills-footer .pill {
+    width: 45px;
+    height: 45px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-pills-footer .pill:hover {
+    background: #3eb426;
+    color: black;
+    border-color: #3eb426;
+}
+
+.col-tag {
+    color: #ff4d6d;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: #ddd;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #3eb426;
+    padding-left: 10px;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ddd;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.online-dot {
+    width: 10px;
+    height: 10px;
+    background: #3eb426;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #3eb426;
+}
+
+.footer-mail,
+.footer-tel {
+    color: #888;
+    margin-bottom: 5px;
+    font-family: monospace;
+}
+
+/* Contador */
+.visitors-container {
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 20px;
+    width: fit-content;
+}
+
+.visitors-tag {
+    display: block;
+    font-size: 9px;
+    color: #555;
+    margin-bottom: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.counter-box {
+    display: flex;
+    gap: 8px;
+}
+
+.counter-box span {
+    background: black;
+    border: 1px solid #333;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 24px;
+    font-weight: bold;
+    color: #3eb426;
+}
+
+/* Bottom Legal */
+.footer-legal {
+    max-width: 1300px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+    color: #444;
+    font-size: 12px;
+    font-family: monospace;
+}
+
+.pink-heart {
+    color: #ff4d6d;
+}
+
+/* Watermark */
+.footer-watermark {
+    position: absolute;
+    bottom: -60px;
+    left: 5%;
+    font-size: 280px;
+    font-family: 'Arial Narrow', sans-serif;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.02);
+    z-index: 0;
+    pointer-events: none;
+    line-height: 1;
+}
+
+
+/*RESPONSIVE DE PORTATIL 1280PX*/
+
+@media only screen and (max-width: 1280px) {
+
+    /* Cuadricula de tarjetas */
+    .servicios-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin: 0 auto;
+
+    }
+
+}
+
+
+
+/*RESPONSIVE DE TABLET 14 PULGADAS 1024PX (NADA*/
+
+@media only screen and (max-width: 1024px) {}
+
+
+@media only screen and (max-width: 990px) {
+
+    /* --- 2. HERO SECTION --- */
+    .hero {
+        min-height: auto;
+        padding: 120px 5% 50px 5%;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-title-img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .hero-desc {
+        margin: 25px auto;
+        padding-left: 20px;
+        border-left: 4px solid #ff4d6d;
+        text-align: left;
+        max-width: 100%;
+    }
+
+    /* Ocultamos el pseudo-elemento del ordenador para evitar doble línea rosa */
+    .hero-desc::before {
+        display: none;
+    }
+
+    .hero-btns {
+        justify-content: center;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .hero-image {
+        top: 50%;
+        left: 50%;
+        z-index: -999999;
+    }
+
+    /* --- 6. SECCIÓN CONTACTO --- */
+    .contenedor-verde {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+        border-radius: 40px;
+        gap: 40px;
+        box-shadow: 10px 10px 0px black;
+    }
+
+    .contacto-titulo {
+        text-align: center;
+        font-size: 38px;
+    }
+
+    .script-rosa {
+        font-size: 55px;
+        margin-top: 0;
+    }
+
+    .pills-container {
+        align-items: center;
+        width: 100%;
+    }
+
+    .info-pill {
+        width: 100%;
+        min-width: 100%;
+        justify-content: center;
+        font-size: 14px;
+        padding: 15px 20px;
+        border-radius: 15px;
+    }
+
+    .social-circles {
+        justify-content: center;
+    }
+
+    .form-card {
+        border-radius: 30px;
+    }
+
+    .form-body {
+        padding: 25px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .btn-enviar-final {
+        font-size: 15px;
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+}
+
+
+/*RESPONSIVE DE TABLET 7 PULGADAS  768PX*/
+
+@media only screen and (max-width: 768px) {
+
+    /* --- 1. CABECERA Y MENÚ HAMBURGUESA --- */
+    .header {
+        padding: 10px 20px;
+        width: 95%;
+        top: 15px;
+        border-radius: 40px;
+        box-shadow: 6px 6px 0px black;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 15px);
+        left: 0;
+        width: 100%;
+        background: white;
+        border: 4px solid black;
+        border-radius: 25px;
+        box-shadow: 8px 8px 0px black;
+        padding: 30px 20px;
+        z-index: 10000;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .mobile-only {
+        display: block !important;
+    }
+
+    .menu-toggle:checked~.nav-menu {
+        display: block;
+    }
+
+    .header-cta {
+        display: none;
+    }
+
+    /* --- 3. CINTAS --- */
+    .cinta-contenido span {
+        font-size: 24px;
+    }
+
+    /* --- 4. MIS TRABAJOS --- */
+    .trabajos-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .badge-tag {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 25px;
+        font-size: 13px;
+    }
+
+    /* --- 5. SERVICIOS --- */
+    .servicios {
+        padding: 80px 5%;
+    }
+
+    .servicios-header h2 {
+        font-size: clamp(35px, 6vw, 60px);
+    }
+
+    .servicios-header h2 span {
+        font-size: clamp(45px, 8vw, 75px);
+    }
+
+    .servicios-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .servicio-card {
+        padding: 40px 25px;
+    }
+
+    /* --- 7. FOOTER --- */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding-bottom: 50px;
+        text-align: center;
+    }
+
+    .footer-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-pills-footer {
+        justify-content: center;
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .visitors-container {
+        margin: 30px auto 0 auto;
+    }
+
+    .footer-legal {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 30px 0;
+    }
+
+    .footer-watermark {
+        display: none;
+    }
+}
+
+
+
+
+
+
+
+
+/*RESPONSIVE DE MOVIL GRANDE 480X Iphone pro 14 */
+
+@media only screen and (max-width: 480px) {
+
+    /* --- 1. CABECERA --- */
+    .header {
+        padding: 10px 15px;
+        /* Más compacto en los lados */
+        width: 92%;
+    }
+
+    .logo {
+        font-size: 18px;
+        /* Texto de FRESCO STUDIOS más adaptado */
+    }
+
+    /* --- 2. HERO SECTION --- */
+    .hero {
+        padding: 100px 4% 40px 4%;
+        /* Aprovechamos mejor los laterales */
+    }
+
+    .hero-desc {
+        font-size: 15px;
+        /* Texto de descripción ligeramente más legible en móvil */
+        padding-left: 15px;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        /* ¡Botones apilados uno debajo del otro! */
+        width: 100%;
+        gap: 12px;
+    }
+
+    .hero-btns .btn-pink,
+    .hero-btns .btn-outline {
+        width: 100%;
+        /* Botones a pantalla completa del contenedor */
+        text-align: center;
+        padding: 14px 20px;
+    }
+
+    /* --- 3. CINTAS --- */
+    .cinta-contenido span {
+        font-size: 18px;
+        /* Letras fluidas y compactas */
+    }
+
+    /* --- 4. MIS TRABAJOS --- */
+    .mistrabajo h2 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .mistrabajo h2 span {
+        -webkit-text-stroke: 1px #ff4d6d;
+        /* Contorno más fino para móviles */
+    }
+
+    /* --- 5. SERVICIOS --- */
+    .servicios {
+        padding: 60px 4%;
+    }
+
+    .servicios-header h2 {
+        font-size: 28px;
+        /* Evitamos que el título rompa mal */
+    }
+
+    .servicios-header h2 span {
+        font-size: 38px;
+    }
+
+    .servicio-card {
+        padding: 30px 15px;
+        /* Más espacio para el texto */
+    }
+
+    /* --- 6. SECCIÓN CONTACTO --- */
+    .contenedor-verde {
+        padding: 30px 15px;
+        /* Ajustamos el contenedor principal */
+        border-radius: 30px;
+        gap: 25px;
+        /* Reducimos el espacio entre la info y el formulario */
+    }
+
+    .contacto-titulo {
+        font-size: 26px;
+        /* Letra un poco más chica y compacta */
+        margin-bottom: 20px;
+        /* Reducimos el espacio inferior del título */
+        line-height: 1.2;
+    }
+
+    /* Ocultamos el segundo salto de línea para unir TRABAJEMOS y Juntos en la segunda línea */
+    .contacto-titulo br:last-of-type {
+        display: none;
+    }
+
+    .script-rosa {
+        font-size: 38px;
+        display: inline-block;
+        margin-left: 6px;
+        margin-top: 0;
+    }
+
+    .pills-container {
+        margin-bottom: 20px;
+        /* Reducimos el espacio debajo de las píldoras */
+        gap: 10px;
+    }
+
+    .info-pill {
+        font-size: 13px;
+        padding: 12px 15px;
+        min-width: unset;
+        /* Quitamos el ancho fijo del ordenador */
+        width: 100%;
+        /* Hacemos que se adapte al contenedor */
+        gap: 10px;
+    }
+
+    .social-circle {
+        width: 45px;
+        height: 45px;
+        font-size: 13px;
+    }
+
+    .form-body {
+        padding: 20px 15px;
+        /* Más espacio útil para escribir en los inputs */
+    }
+
+    /* --- 7. FOOTER --- */
+    .footer-grid {
+        gap: 30px;
+    }
+
+    .hablemos-title {
+        font-size: 45px;
+    }
+}
+
+
+
+
+/*RESPONSIVE DE PORTATIL 360PX*/
+
+@media only screen and (max-width: 360px) {
+
+    /* --- 1. CABECERA --- */
+    .logo {
+        font-size: 15px;
+    }
+
+    /* --- 2. HERO SECTION --- */
+    .badge-tag {
+        font-size: 10px;
+        /* Límite mínimo de 10px */
+    }
+
+    .hero-desc {
+        font-size: 13px;
+    }
+
+    .hero-btns .btn-pink,
+    .hero-btns .btn-outline {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+
+    /* --- 3. CINTAS (TICKER) --- */
+    .cinta-contenido span {
+        font-size: 15px;
+    }
+
+    .cinta-verde {
+        transform: rotate(-0.5deg);
+    }
+
+    .cinta-rosa {
+        transform: rotate(0.5deg);
+        margin-top: -10px;
+    }
+
+    .footer-ticker-bottom {
+        transform: rotate(-0.5deg) scale(1.05);
+    }
+
+    /* --- 4. TRABAJOS --- */
+    .mistrabajo h2 {
+        font-size: 22px;
+        /* Por debajo de los 32px máximos */
+        margin-bottom: 20px;
+    }
+
+
+
+    /* --- 5. SERVICIOS --- */
+    .servicios-header h2 {
+        font-size: 22px;
+    }
+
+    .servicios-header h2 span {
+        font-size: 30px;
+        /* Se queda por debajo de los 32px máximos */
+    }
+
+    .servicio-card h3 {
+        font-size: 18px;
+    }
+
+    .servicio-card p {
+        font-size: 12px;
+    }
+
+
+
+    /* --- 6. SECCIÓN CONTACTO --- */
+    .contacto-titulo {
+        font-size: 22px;
+        /* Debajo de los 32px máximos */
+        line-height: 1.25;
+        margin-bottom: 15px;
+    }
+
+    /* Composición ultra-compacta: ocultamos saltos de línea para que todo fluya continuo */
+    .contacto-titulo br {
+        display: none;
+    }
+
+    .script-rosa {
+        font-size: 32px;
+        /* Límite máximo exacto de 32px */
+        display: inline-block;
+        margin-left: 5px;
+    }
+
+    .info-pill {
+        font-size: 11px;
+        padding: 10px 12px;
+    }
+
+    .form-group label {
+        font-size: 10px;
+        /* Límite mínimo de 10px */
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 13px;
+        padding: 12px 15px;
+    }
+
+    .btn-enviar-final {
+        font-size: 13px;
+        padding: 14px;
+    }
+
+    /* --- 7. FOOTER --- */
+    .ready-text {
+        font-size: 11px;
+    }
+
+    .hablemos-title {
+        font-size: 32px;
+        /* Límite máximo exacto de 32px */
+    }
+
+    .footer-brand {
+        font-size: 18px;
+    }
+
+    .footer-desc {
+        font-size: 12px;
+    }
+
+    .col-tag {
+        font-size: 10px;
+        /* Límite mínimo de 10px */
+    }
+
+    .footer-links a {
+        font-size: 12px;
+    }
+
+    .status-pill {
+        font-size: 11px;
+    }
+
+    .footer-mail,
+    .footer-tel {
+        font-size: 11px;
+    }
+
+    .footer-legal {
+        font-size: 10px;
+        /* Límite mínimo de 10px */
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*RESPONSIVE DE PORTATIL 320PX*/
+
+@media only screen and (max-width: 320px) {}

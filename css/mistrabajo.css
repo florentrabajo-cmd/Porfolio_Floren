@@ -1,0 +1,774 @@
+@font-face {
+    font-family: 'Arizonia';
+    src: url('../tipo/Arizonia-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../tipo/Inter-Regular.otf') format('opentype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../tipo/Inter-Bold.otf') format('opentype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../tipo/Inter-Black.otf') format('opentype');
+    font-weight: 900;
+}
+
+@font-face {
+    font-family: 'Dancing Script';
+    src: url('../tipo/dancing-script.regular.ttf') format('truetype');
+    font-weight: 700;
+}
+
+/* ============================================================
+   ESTILOS GENERALES Y VARIABLES
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Opera GX, Safari  quitar barra lateral*/
+    scrollbar-width: none;
+    /* Solo Firefox entiende esto */
+}
+
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   CABECERA (HEADER) - SEÑALADA AQUÍ
+   ============================================================ */
+.header {
+    position: sticky;
+    top: 20px;
+    width: 95%;
+    max-width: 1200px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    margin: 20px auto;
+    padding: 10px 40px;
+    border-radius: 100px;
+    border: 4px solid black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 10px 10px 0px black;
+    z-index: 9999;
+}
+
+.logo {
+    color: #3eb426;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: -1.5px;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+
+
+/* ============================================================
+   PORTAFOLIO HERO
+   ============================================================ */
+.portfolio-hero {
+    padding: 120px 5% 60px 5%;
+    text-align: center;
+    background: white;
+}
+
+.filter-btn {
+    background: white;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 50px;
+    font-weight: 900;
+    text-decoration: none;
+    border: 3px solid black;
+    box-shadow: 6px 6px 0px black;
+    font-family: monospace;
+    font-size: 14px;
+    transition: 0.2s;
+
+}
+
+
+.directory-label {
+    background: #ffbd2e;
+    /* Amarillo de la captura */
+    color: black;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 6px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 2px solid black;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.portfolio-title {
+    font-size: clamp(40px, 10vw, 130px);
+    font-family: 'Arial Narrow', sans-serif;
+    font-weight: 900;
+    line-height: 1;
+    margin: 0 0 50px 0;
+    letter-spacing: -2px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto 50px auto;
+}
+
+
+.portfolio-card {
+    background: white;
+    border: 4px solid black;
+    box-shadow: 10px 10px 0px black;
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio-card:hover {
+    box-shadow: 15px 15px 0px black;
+}
+
+.card-header {
+    background: #f8f9fa;
+    border-bottom: 4px solid black;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dot.orange {
+    background: #ff5f56;
+}
+
+.dot.yellow {
+    background: #ffbd2e;
+}
+
+.category {
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: bold;
+    color: #888;
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-footer {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 4px solid black;
+}
+
+.project-name {
+    font-weight: 900;
+    font-size: 18px;
+    font-family: 'Inter', sans-serif;
+}
+
+.add-btn {
+    width: 40px;
+    height: 40px;
+    background: #3eb426;
+    border: 3px solid black;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: black;
+}
+
+
+
+/* ============================================================
+   SECCIÓN FOOTER (PIE DE PÁGINA)
+   ============================================================ */
+.footer {
+    background-color: black;
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ticker inferior del footer */
+.footer-ticker-bottom {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    background: black;
+    border-top: 2px solid #3eb426;
+    border-bottom: 2px solid #3eb426;
+    padding: 15px 0;
+}
+
+.footer-ticker-bottom .ticker-wrap {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.footer-ticker-bottom span {
+    flex: 0 0 auto;
+    margin-right: 50px;
+    color: #3eb426;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: monospace;
+    letter-spacing: 1px;
+}
+
+/* Hero del Footer (HABLEMOS) */
+.footer-hero {
+    text-align: center;
+    padding: 100px 5% 80px 5%;
+}
+
+.ready-text {
+    font-family: monospace;
+    color: #3eb426;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.hablemos-title {
+    font-size: clamp(60px, 12vw, 150px);
+    font-family: 'Arial Narrow', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 0.9;
+}
+
+.arrow-pink {
+    color: #ff4d6d;
+    font-size: 0.6em;
+    vertical-align: middle;
+}
+
+/* Grid de Información */
+.footer-grid {
+    max-width: 1300px;
+    width: 90%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 80px;
+    padding-bottom: 80px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand {
+    color: #3eb426;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 25px;
+    font-family: 'Arial Narrow', sans-serif;
+}
+
+.footer-desc {
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.social-pills-footer {
+    display: flex;
+    gap: 12px;
+}
+
+.social-pills-footer .pill {
+    width: 45px;
+    height: 45px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-pills-footer .pill:hover {
+    background: #3eb426;
+    color: black;
+    border-color: #3eb426;
+}
+
+.col-tag {
+    color: #ff4d6d;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: #ddd;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #3eb426;
+    padding-left: 10px;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ddd;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.online-dot {
+    width: 10px;
+    height: 10px;
+    background: #3eb426;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #3eb426;
+}
+
+.footer-mail,
+.footer-tel {
+    color: #888;
+    margin-bottom: 5px;
+    font-family: monospace;
+}
+
+/* Contador */
+.visitors-container {
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 20px;
+    width: fit-content;
+}
+
+.visitors-tag {
+    display: block;
+    font-size: 9px;
+    color: #555;
+    margin-bottom: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.counter-box {
+    display: flex;
+    gap: 8px;
+}
+
+.counter-box span {
+    background: black;
+    border: 1px solid #333;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 24px;
+    font-weight: bold;
+    color: #3eb426;
+}
+
+/* Bottom Legal */
+.footer-legal {
+    max-width: 1300px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+    color: #444;
+    font-size: 12px;
+    font-family: monospace;
+}
+
+.pink-heart {
+    color: #ff4d6d;
+}
+
+/* Watermark */
+.footer-watermark {
+    position: absolute;
+    bottom: -60px;
+    left: 5%;
+    font-size: 280px;
+    font-family: 'Arial Narrow', sans-serif;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.02);
+    z-index: 0;
+    pointer-events: none;
+    line-height: 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*RESPONSIVE DE PORTATIL 1280PX*/
+
+@media only screen and (max-width: 1280px) {}
+
+
+/*RESPONSIVE DE TABLET 14 PULGADAS 1024PX (NADA*/
+
+@media only screen and (max-width: 1024px) {
+
+    /* --- Porfolio --- */
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 30px;
+        max-width: 1400px;
+        margin: 0 auto 50px auto;
+    }
+}
+
+
+
+
+
+@media only screen and (max-width: 990px) {}
+
+
+
+
+/*RESPONSIVE DE TABLET 7 PULGADAS  768PX*/
+
+@media only screen and (max-width: 768px) {
+
+    /* --- 1. CABECERA Y MENÚ HAMBURGUESA --- */
+    .header {
+        padding: 10px 20px;
+        width: 95%;
+        top: 15px;
+        border-radius: 40px;
+        box-shadow: 6px 6px 0px black;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 15px);
+        left: 0;
+        width: 100%;
+        background: white;
+        border: 4px solid black;
+        border-radius: 25px;
+        box-shadow: 8px 8px 0px black;
+        padding: 30px 20px;
+        z-index: 10000;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .mobile-only {
+        display: block !important;
+    }
+
+    .menu-toggle:checked~.nav-menu {
+        display: block;
+    }
+
+    .header-cta {
+        display: none;
+    }
+
+    /* --- Porfolio --- */
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(1fr);
+        gap: 35px;
+        max-width: 1400px;
+        margin: 0 auto 50px auto;
+
+    }
+
+    /* --- 7. FOOTER --- */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding-bottom: 50px;
+        text-align: center;
+    }
+
+    .footer-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-pills-footer {
+        justify-content: center;
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .visitors-container {
+        margin: 30px auto 0 auto;
+    }
+
+    .footer-legal {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 30px 0;
+    }
+
+    .footer-watermark {
+        display: none;
+    }
+}
+
+
+
+
+
+
+
+
+/*RESPONSIVE DE MOVIL GRANDE 480X Iphone pro 14 */
+
+@media only screen and (max-width: 480px) {
+
+    /* --- 1. CABECERA --- */
+    .header {
+        padding: 10px 15px;
+        /* Más compacto en los lados */
+        width: 92%;
+    }
+
+    .logo {
+        font-size: 18px;
+        /* Texto de FRESCO STUDIOS más adaptado */
+    }
+
+    /* --- Porfolio --- */
+
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+
+        gap: 30px;
+        max-width: 1400px;
+        margin: 0 auto 50px auto;
+    }
+
+    .filter-btn {
+        background: white;
+        color: black;
+        padding: 8px 13px;
+        border-radius: 50px;
+        font-weight: 900;
+        text-decoration: none;
+        border: 3px solid black;
+        box-shadow: 6px 6px 0px black;
+        font-family: monospace;
+        font-size: 14px;
+        transition: 0.2s;
+
+    }
+
+
+    /* --- 7. FOOTER --- */
+    .footer-grid {
+        gap: 30px;
+    }
+
+    .hablemos-title {
+        font-size: 45px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*RESPONSIVE DE PORTATIL 360PX*/
+
+@media only screen and (max-width: 360px) {
+
+    /* --- 1. CABECERA --- */
+    .logo {
+        font-size: 15px;
+    }
+
+
+
+    /* --- 7. FOOTER --- */
+    .ready-text {
+        font-size: 11px;
+    }
+
+    .hablemos-title {
+        font-size: 32px;
+        /* Límite máximo exacto de 32px */
+    }
+
+    .footer-brand {
+        font-size: 18px;
+    }
+
+    .footer-desc {
+        font-size: 12px;
+    }
+
+    .col-tag {
+        font-size: 10px;
+        /* Límite mínimo de 10px */
+    }
+
+    .footer-links a {
+        font-size: 12px;
+    }
+
+    .status-pill {
+        font-size: 11px;
+    }
+
+    .footer-mail,
+    .footer-tel {
+        font-size: 11px;
+    }
+
+    .footer-legal {
+        font-size: 10px;
+        /* Límite mínimo de 10px */
+    }
+}
